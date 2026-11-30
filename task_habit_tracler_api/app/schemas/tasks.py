@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import datetime, date
 
-class Tasks(BaseModel):
+class TasksOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id:str
     user_id:str

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from app.api.dependencies import get_db
+from app.api.dependencies import get_db, get_current_user
 from app.repos import UserRepository
 from app.models import Users
 from app.core.security import hash_password, verify_password, create_access_token, decode_access_token
@@ -56,15 +56,6 @@ def register_user(user_data:UserRegister, db:Session=Depends(get_db))->UsersOut:
         
     
 @router.get("/me", response_model=UsersOut)
-def get_me(access_token:str, db:Session=Depends(get_db))->UsersOut:
+def get_me(current_user:Users=Depends(get_current_user) , db:Session=Depends(get_db))->UsersOut:
     """Get User"""
-    user_repo = UserRepository(db)
-    payload=decode_access_token(access_token)
-    user_id=payload.get("sub")
-    user = user_repo.get_by_id(user_id=user_id)
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found"
-        )
-    return user
+    return current_user

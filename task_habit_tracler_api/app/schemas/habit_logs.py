@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import date, datetime
 
-class HabitLogs(BaseModel):
+class HabitLogsOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id:str
     habit_id:str
